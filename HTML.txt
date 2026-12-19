@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Videogame - PS1</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #111;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-family: sans-serif;
+            overflow: hidden;
+        }
+        #barra-jogos {
+            width: 100%;
+            background-color: #1e1e1e;
+            padding: 8px 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            box-sizing: border-box;
+            border-bottom: 1px solid #333;
+        }
+        #barra-jogos label {
+            color: #ddd;
+            font-size: 14px;
+        }
+        #seletor {
+            background-color: #2b2b2b;
+            color: #fff;
+            border: 1px solid #444;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        #container-jogo {
+            flex: 1;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        #game {
+            width: 100%;
+            height: 100%;
+            max-width: 960px;
+            max-height: 720px;
+        }
+    </style>
+</head>
+<body>
+    <div id="barra-jogos">
+        <label for="seletor">Jogo PS1:</label>
+        <select id="seletor">
+            <option value="jogo1.chd">Jogo de PS1 1</option>
+            <option value="jogo2.chd">Jogo de PS1 2</option>
+        </select>
+    </div>
+
+    <div id="container-jogo">
+        <div id="game"></div>
+    </div>
+
+    <script>
+        const seletor = document.getElementById('seletor');
+        const params = new URLSearchParams(window.location.search);
+        const romParam = params.get('rom');
+        const romValida = Array.from(seletor.options).some(opt => opt.value === romParam);
+        const romAtual = romValida ? romParam : seletor.options[0].value;
+
+        seletor.value = romAtual;
+
+        seletor.addEventListener('change', function () {
+            window.location.search = '?rom=' + encodeURIComponent(this.value);
+        });
+
+        EJS_player = '#game';
+        EJS_core = 'psx';
+        EJS_gameUrl = romAtual;
+        EJS_startOnLoaded = true;
+        EJS_pathtodata = 'https://cdn.emulatorjs.org/stable/data/';
+        // Se precisar de BIOS, descomente e ajuste o nome do ficheiro na raiz:
+        // EJS_biosUrl = 'scph5501.bin';
+    </script>
+    <script src="https://cdn.emulatorjs.org/stable/data/loader.js"></script>
+</body>
+</html>
